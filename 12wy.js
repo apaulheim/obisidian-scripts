@@ -20,11 +20,16 @@ class TwelveWeekYear {
     twystartStr,
     eowStr,
     goals,
-    goalsEmojis
+    goalsEmojis,
+    totalWeeks, // optional, in case the 12wy should be longer than 12 weeks
   ) {
     const twystart = new Date(twystartStr);
     const twyend = new Date(twystartStr);
-    twyend.setDate(twyend.getDate() + 83);
+    if (totalWeeks) {
+      twyend.setDate(twyend.getDate() + totalWeeks * 7 - 1);
+    } else {
+      twyend.setDate(twyend.getDate() + 12 * 7 - 1);
+    }
     const eow = new Date(eowStr);
     const daysBetween = this.getDaysBetweenDates(twystart, eow);
     const weeksBetween = Math.ceil(daysBetween / 7);
@@ -32,23 +37,23 @@ class TwelveWeekYear {
       Math.round(
         (v.value.values.filter((v) => v.checked).length /
           (v.value.values.length || 1)) *
-          100
-      )
+          100,
+      ),
     );
     const weeklyScore = Math.round(
       weeklyScorePerGoal.reduce((a, b) => a + b, 0) /
-        (weeklyScorePerGoal.length || 1)
+        (weeklyScorePerGoal.length || 1),
     );
     const yearlyScorePerGoal = resultsYear.map((v) =>
       Math.round(
         (v.value.values.filter((v) => v.checked).length /
           (v.value.values.length || 1)) *
-          100
-      )
+          100,
+      ),
     );
     const yearlyScore = Math.round(
       yearlyScorePerGoal.reduce((a, b) => a + b, 0) /
-        (yearlyScorePerGoal.length || 1)
+        (yearlyScorePerGoal.length || 1),
     );
     const container = el.createEl("div", {
       cls: ["container"],

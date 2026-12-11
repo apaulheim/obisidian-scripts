@@ -30,7 +30,7 @@ function bodyslims(programStartStr, currentDayStr, days) {
   if (day < twystart || day > twyend) {
     return "";
   }
-  const daysDifference = moment(currentDayStr, "YYYY-MM-DD").diff(
+  const daysDifference = moment(day).diff(
     moment(programStartStr, "YYYY-MM-DD"),
     "days",
   );

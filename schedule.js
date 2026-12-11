@@ -39,11 +39,19 @@ class Schedule {
     const totalWeeklyMinutes = 40 * 60 + random(-15, 15);
     const baseDailyMinutes = Math.floor(totalWeeklyMinutes / 5);
 
+    // Tägliche Variation: ±1 Stunde pro Tag, aber so ausgeglichen, dass sich
+    // die Abweichungen über die Woche aufheben (Wochensumme bleibt bei ~40h).
+    const dailyOffsets = Array.from({ length: 5 }, () => random(-60, 60));
+    const avgOffset =
+      dailyOffsets.reduce((sum, offset) => sum + offset, 0) / 5;
+
     for (let i = 0; i < 5; i++) {
       const day = days[i];
 
-      // Tägliche Arbeitszeit mit größerer Variation: ±1 Stunde (60 Minuten)
-      const dayWorkMinutes = baseDailyMinutes + random(-60, 60);
+      // Variation beibehalten, aber um den Wochendurchschnitt korrigieren
+      const dayWorkMinutes = Math.round(
+        baseDailyMinutes + dailyOffsets[i] - avgOffset,
+      );
 
       // Vormittag: Start um Input-Zeit (± 20 Minuten)
       const morningStart =
@@ -85,7 +93,7 @@ class Schedule {
 
   print() {
     // Verwendung:
-    const workPlan = generateWorkSchedule("08:30", 40, 5); // roundTo: 5 oder 10
+    const workPlan = this.generateWorkSchedule("07:45", 40, 15); // roundTo: 5 oder 10
 
     // Ausgabe formatieren
     console.log("🕐 ARBEITSZEIT-PLAN (Mo-Fr)\n");
@@ -121,3 +129,5 @@ class Schedule {
     // const plan2 = generateWorkSchedule("07:45", 15, 10);
   }
 }
+
+new Schedule().print();
